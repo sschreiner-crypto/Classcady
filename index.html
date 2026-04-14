@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classcaddy | Smart Homework Organization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .folder-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .folder-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .drop-zone {
+            border: 2px dashed #cbd5e1;
+            transition: all 0.2s ease;
+        }
+
+        .drop-zone.dragover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: scale(1.02);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-blue-600">Classcaddy</span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#about" class="hover:text-blue-600 transition">About Me</a>
+                    <a href="#templates" class="hover:text-blue-600 transition">Templates</a>
+                    <a href="#dashboard" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6">
+                Homework stress, <span class="gradient-text">organized.</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto mb-10">
+                Classcaddy helps students master their workload with visual templates and seamless document management.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#dashboard" class="px-8 py-4 bg-blue-600 text-white rounded-xl font-bold text-lg hover:bg-blue-700 shadow-lg shadow-blue-200 transition">Start Organizing</a>
+                <a href="#about" class="px-8 py-4 bg-white border border-slate-200 rounded-xl font-bold text-lg hover:bg-slate-50 transition">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="aspect-square bg-blue-100 rounded-3xl overflow-hidden shadow-inner">
+                        <img src="https://images.unsplash.com/photo-1544717305-27a734ef1904?auto=format&fit=crop&w=800&q=80" alt="Founder" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl">
+                        <p class="font-bold text-blue-600 italic">"Empowering students to thrive."</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Hi, I'm the founder of Classcaddy</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed text-lg">
+                        After years of seeing students struggle with loose papers and confusing digital folders, I founded Classcaddy to provide a tactile, intuitive way to manage homework.
+                    </p>
+                    <p class="text-slate-600 mb-8 leading-relaxed text-lg">
+                        Our mission is simple: eliminate the "lost assignment" excuse and build organizational habits that last a lifetime.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                            <span class="block text-2xl font-bold text-blue-600">500+</span>
+                            <span class="text-sm text-slate-500 font-medium uppercase tracking-wider">Students Helped</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                            <span class="block text-2xl font-bold text-purple-600">98%</span>
+                            <span class="text-sm text-slate-500 font-medium uppercase tracking-wider">Better Grades</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Dashboard Section -->
+    <section id="dashboard" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-12 text-center">
+                <h2 class="text-4xl font-bold mb-4">Your Smart Caddy</h2>
+                <p class="text-slate-500">Choose a subject and drop your files into the organizer below.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Folder 1: Math -->
+                <div class="folder-card bg-slate-50 rounded-3xl p-6 border border-slate-200">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-calculator text-xl"></i>
+                        </div>
+                        <span class="bg-orange-200 text-orange-800 text-xs font-bold px-2 py-1 rounded">3 TASKS</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Math & Logic</h3>
+                    <p class="text-slate-500 text-sm mb-6">Algebra, Geometry, and Calculus assignments.</p>
+                    
+                    <div class="drop-zone p-8 rounded-2xl flex flex-col items-center justify-center text-slate-400 bg-white" 
+                         ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'Math')">
+                        <i class="fas fa-cloud-upload-alt text-3xl mb-3 text-slate-300"></i>
+                        <span class="text-xs font-semibold uppercase tracking-widest">Drop Homework Here</span>
+                    </div>
+                    <div id="math-files" class="mt-4 space-y-2"></div>
+                </div>
+
+                <!-- Folder 2: English -->
+                <div class="folder-card bg-slate-50 rounded-3xl p-6 border border-slate-200">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-book-open text-xl"></i>
+                        </div>
+                        <span class="bg-blue-200 text-blue-800 text-xs font-bold px-2 py-1 rounded">1 TASK</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Language Arts</h3>
+                    <p class="text-slate-500 text-sm mb-6">Essays, reading logs, and creative writing.</p>
+                    
+                    <div class="drop-zone p-8 rounded-2xl flex flex-col items-center justify-center text-slate-400 bg-white"
+                         ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'English')">
+                        <i class="fas fa-cloud-upload-alt text-3xl mb-3 text-slate-300"></i>
+                        <span class="text-xs font-semibold uppercase tracking-widest">Drop Homework Here</span>
+                    </div>
+                    <div id="english-files" class="mt-4 space-y-2"></div>
+                </div>
+
+                <!-- Folder 3: Science -->
+                <div class="folder-card bg-slate-50 rounded-3xl p-6 border border-slate-200">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-flask text-xl"></i>
+                        </div>
+                        <span class="bg-green-200 text-green-800 text-xs font-bold px-2 py-1 rounded">URGENT</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Science Lab</h3>
+                    <p class="text-slate-500 text-sm mb-6">Lab reports, biology sketches, and physics notes.</p>
+                    
+                    <div class="drop-zone p-8 rounded-2xl flex flex-col items-center justify-center text-slate-400 bg-white"
+                         ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'Science')">
+                        <i class="fas fa-cloud-upload-alt text-3xl mb-3 text-slate-300"></i>
+                        <span class="text-xs font-semibold uppercase tracking-widest">Drop Homework Here</span>
+                    </div>
+                    <div id="science-files" class="mt-4 space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Custom Notification -->
+            <div id="status-message" class="fixed bottom-8 left-1/2 -translate-x-1/2 hidden bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl z-50 flex items-center gap-3">
+                <i class="fas fa-check-circle text-green-400"></i>
+                <span id="status-text">File added to Classcaddy!</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 border-t border-slate-800 pt-8">
+            <div class="flex items-center gap-2">
+                <div class="bg-blue-600 p-1 rounded text-white text-xs">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <span class="text-xl font-bold text-white">Classcaddy</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms of Service</a>
+                <a href="#" class="hover:text-white transition text-blue-400">Support</a>
+            </div>
+            <p>&copy; 2024 Classcaddy LLC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e, subject) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const fileName = files[0].name;
+                addFileToList(subject, fileName);
+                showStatus(`Successfully added "${fileName}" to ${subject}!`);
+            }
+        }
+
+        function addFileToList(subject, name) {
+            const listId = subject.toLowerCase() + '-files';
+            const list = document.getElementById(listId);
+            
+            const fileItem = document.createElement('div');
+            fileItem.className = 'flex items-center justify-between p-3 bg-white border border-slate-100 rounded-xl animate-bounce-short';
+            fileItem.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i class="far fa-file-alt text-blue-500"></i>
+                    <span class="text-sm font-medium text-slate-700 truncate max-w-[150px]">${name}</span>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-slate-300 hover:text-red-400 transition">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            `;
+            list.appendChild(fileItem);
+        }
+
+        function showStatus(text) {
+            const msg = document.getElementById('status-message');
+            const txt = document.getElementById('status-text');
+            txt.innerText = text;
+            msg.classList.remove('hidden');
+            msg.classList.add('flex');
+            
+            setTimeout(() => {
+                msg.classList.add('hidden');
+                msg.classList.remove('flex');
+            }, 3000);
+        }
+    </script>
+
+    <style>
+        @keyframes bounce-short {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-bounce-short {
+            animation: bounce-short 0.4s ease-out;
+        }
+    </style>
+</body>
+</html>
